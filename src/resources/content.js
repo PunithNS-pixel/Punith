@@ -7,10 +7,9 @@ const person = {
     return `${this.firstName} ${this.lastName}`;
   },
   role: "Aspiring SDE | Backend Developer | AI/ML & Data Science Enthusiast",
-
   email: "punithns26@gmail.com",
-  location: "Asia/Kolkata", // IANA time zone identifier for India
-  languages: ["English", "Kannada"], // optional: Leave the array empty if you don't want to display languages
+  location: "Asia/Kolkata",
+  languages: ["English", "Kannada"],
   avatar: "/images/avatar.jpeg",
 };
 
@@ -26,18 +25,16 @@ const newsletter = {
 };
 
 const social = [
-  // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
   {
     name: "GitHub",
     icon: "github",
     link: "https://github.com/PunithNS-pixel",
   },
-      {
-      name: "LinkedIn",
-      icon: "linkedin",
-      link: "https://www.linkedin.com/in/punith-n-s-7115b9341",
-    },
+  {
+    name: "LinkedIn",
+    icon: "linkedin",
+    link: "https://www.linkedin.com/in/punith-n-s-7115b9341",
+  },
   {
     name: "Email",
     icon: "email",
@@ -93,10 +90,16 @@ const about = {
   work: {
     display: false,
     title: "Work Experience",
-    experiences: [],
+    experiences: [] as Array<{
+      company: string;
+      role: string;
+      timeframe: string;
+      achievements: string[];
+      images: { src: string; width: number; height: number }[];
+    }>,
   },
   studies: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Studies",
     institutions: [
       {
@@ -110,49 +113,43 @@ const about = {
     ],
   },
   technical: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Technical Skills",
     skills: [
       {
         title: "Programming Languages",
         description: <>Proficient in Python, JavaScript, TypeScript, and Java. Building scalable applications with modern development practices.</>,
         icons: ["python", "javascript", "java"],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
       {
         title: "Backend Development",
         description: <>Experience with Django, Flask, Spring Boot, and Node.js. Building robust APIs and server-side applications.</>,
         icons: ["django", "flask"],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
       {
         title: "Frontend Development",
         description: <>Modern web development with React, Next.js, HTML5, CSS3, and Tailwind CSS. Creating responsive and user-friendly interfaces.</>,
         icons: [ "nextjs", "html5", "css3", "tailwindcss"],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
       {
         title: "Databases & Cloud",
         description: <>Experience with SQL and NoSQL databases including MySQL, PostgreSQL, MongoDB. Cloud platforms like AWS, Google Cloud, and Firebase.</>,
         icons: ["mysql", "mongodb"],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
       {
         title: "Data Science & AI/ML",
         description: <>Proficient in data science tools including TensorFlow, PyTorch, Pandas, NumPy, and Scikit-learn. Building intelligent systems and data-driven solutions.</>,
         icons: ["tensorflow", "pytorch", "pandas", "numpy", "scikitlearn", "jupyter"],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
       {
         title: "Development Tools",
         description: <>Expertise with Git, Docker, VS Code, PyCharm, IntelliJ IDEA, and other development tools. Following best practices in software development.</>,
         icons: ["git", "vscode", "pycharm", "intellijidea"],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
     ],
@@ -164,8 +161,6 @@ const blog = {
   label: "Blog",
   title: "Writing about AI/ML, tech, and data science...",
   description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
 };
 
 const work = {
@@ -173,8 +168,6 @@ const work = {
   label: "Work",
   title: `Projects – ${person.name}`,
   description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
 };
 
 const gallery = {
